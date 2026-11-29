@@ -7,257 +7,293 @@
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --navy: #0a192f;
-            --navy-light: #112240;
-            --cyan: #64ffda;
-            --white: #e6f1ff;
-            --text-gray: #8892b0;
-            --transicao: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+            /* Paleta e Efeitos Psicológicos */
+            --navy-base: #030712;      
+            --navy-surface: rgba(17, 34, 64, 0.45); 
+            --navy-border: rgba(100, 255, 218, 0.15); 
+            
+            --cyan: #64ffda;           
+            --white: #f8fafc;          
+            --text-gray: #94a3b8;      
+            
+            --transicao: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
-            background-color: var(--navy);
+            background-color: var(--navy-base);
             color: var(--text-gray);
             font-family: 'Inter', sans-serif;
-            line-height: 1.6;
+            line-height: 1.7;
             overflow-x: hidden;
+            position: relative;
         }
 
-        /* Acessibilidade */
-        :focus-visible {
-            outline: 2px dashed var(--cyan);
-            outline-offset: 4px;
+        /* MATRIZ DE ENGENHARIA (Grid de Fundo) */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(100, 255, 218, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(100, 255, 218, 0.03) 1px, transparent 1px);
+            z-index: -2;
+            pointer-events: none;
         }
+
+        /* AURORA DINÂMICA (Pulso Térmico) */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            background: 
+                radial-gradient(circle at 15% 30%, rgba(100, 255, 218, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 85% 70%, rgba(37, 99, 235, 0.06) 0%, transparent 45%);
+            filter: blur(80px);
+            animation: pulse 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1.2; }
+        }
+
+        :focus-visible { outline: 2px dashed var(--cyan); outline-offset: 4px; }
 
         .texto-justificado p {
             text-align: justify;
-            hyphens: auto;
-            -webkit-hyphens: auto;
-            -ms-hyphens: auto;
-            word-break: break-word;
-            margin-bottom: 15px;
-            font-size: 1.05rem;
+            hyphens: auto; -webkit-hyphens: auto; -ms-hyphens: auto; word-break: break-word;
+            margin-bottom: 15px; font-size: 1.05rem;
         }
 
-        h1, h2, h3 { color: var(--white); line-height: 1.2; }
+        h1, h2, h3 { color: var(--white); line-height: 1.2; letter-spacing: -0.02em; }
         a { text-decoration: none; color: inherit; transition: var(--transicao); }
         button { background: none; border: none; cursor: pointer; }
 
-        /* HEADER & NAVEGAÇÃO */
+        /* HEADER E LOGO MONARCH VETORIAL */
         header {
             position: fixed;
             top: 0; width: 100%; height: 80px;
-            background-color: rgba(10, 25, 47, 0.95);
-            backdrop-filter: blur(10px);
+            background-color: rgba(3, 7, 18, 0.65); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             display: flex; justify-content: space-between; align-items: center;
             padding: 0 5%; z-index: 1000;
-            border-bottom: 1px solid var(--navy-light);
         }
 
-        .logo { font-size: 1.5rem; font-weight: 800; color: var(--white); display: flex; align-items: center; }
-        .logo span { color: var(--cyan); }
-        .logo:hover { opacity: 0.8; }
-
-        .nav-links { display: flex; gap: 30px; list-style: none; }
-        .nav-links a { font-family: 'Fira Code', monospace; font-size: 0.9rem; color: var(--white); }
-        .nav-links a:hover { color: var(--cyan); }
-
-        .menu-toggle { 
-            display: none; 
-            color: var(--cyan); 
-            background: transparent;
-            border: none;
-            padding: 5px; 
-            margin: 0;
-            cursor: pointer;
-            line-height: 0; 
-            -webkit-tap-highlight-color: transparent;
-        }
-        .menu-toggle svg { 
-            stroke: currentColor; 
-            width: 32px; 
-            height: 32px; 
-            display: block; 
-        }
-
-        /* SEÇÕES BASE */
-        section { 
-            padding: 100px 5% 60px 5%; 
-            max-width: 1100px; 
-            margin: 0 auto; 
-            scroll-margin-top: 80px; 
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: var(--white); 
+            display: flex; 
+            align-items: center; 
+            gap: 12px;
+            position: relative; 
+            transition: var(--transicao);
         }
         
-        .section-title { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 40px; display: flex; align-items: center; }
-        .section-title::after { content: ""; flex-grow: 1; height: 1px; background-color: var(--navy-light); margin-left: 20px; max-width: 300px; }
+        .monarch-icon {
+            width: 38px;
+            height: 38px;
+            color: var(--cyan);
+            filter: drop-shadow(0 0 5px rgba(100, 255, 218, 0.5));
+            transition: var(--transicao);
+            display: block;
+        }
+        
+        .logo span { color: var(--cyan); }
+        
+        .logo:hover .monarch-icon {
+            filter: drop-shadow(0 0 12px rgba(100, 255, 218, 0.9));
+            transform: scale(1.05) rotate(-3deg);
+        }
+        .logo:hover { color: var(--cyan); }
+
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { font-family: 'Fira Code', monospace; font-size: 0.9rem; color: var(--text-gray); transition: var(--transicao); }
+        .nav-links a:hover { color: var(--cyan); text-shadow: 0 0 8px rgba(100, 255, 218, 0.4); }
+
+        .menu-toggle { 
+            display: none; color: var(--cyan); background: transparent; border: none;
+            padding: 5px; margin: 0; cursor: pointer; line-height: 0; 
+            -webkit-tap-highlight-color: transparent;
+        }
+        .menu-toggle svg { stroke: currentColor; width: 32px; height: 32px; display: block; }
+
+        section { 
+            padding: 120px 5% 60px 5%; max-width: 1100px; margin: 0 auto; 
+            scroll-margin-top: 80px; position: relative; z-index: 10;
+        }
+        
+        .section-title { 
+            font-size: clamp(1.75rem, 5vw, 2.25rem); margin-bottom: 50px; 
+            display: flex; align-items: center; font-weight: 800;
+        }
+        .section-title::after { 
+            content: ""; flex-grow: 1; height: 1px; 
+            background: linear-gradient(90deg, rgba(100, 255, 218, 0.2), transparent); 
+            margin-left: 20px; max-width: 300px; 
+        }
         .center { justify-content: center; }
         .center::after { display: none; }
         .center-text { text-align: center; max-width: 600px; margin: 0 auto 30px auto; }
 
         /* HERO SECTION */
-        .hero { 
-            min-height: 100vh; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
-            padding-top: 80px; 
-        }
-        
-        .saudacao { color: var(--cyan); font-family: 'Fira Code', monospace; margin-bottom: 10px; }
-        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; margin-bottom: 10px; color: var(--white); }
-        .hero h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); color: var(--text-gray); margin-bottom: 25px; }
-        
-        .resumo-texto { max-width: 700px; text-align: justify; hyphens: auto; margin-bottom: 30px; font-size: 1.1rem; }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 80px; }
+        .saudacao { color: var(--cyan); font-family: 'Fira Code', monospace; margin-bottom: 15px; font-size: 1.1rem; }
+        .hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 800; margin-bottom: 10px; color: var(--white); }
+        .hero h2 { font-size: clamp(1.8rem, 5vw, 3rem); color: var(--text-gray); margin-bottom: 30px; }
+        .resumo-texto { max-width: 700px; text-align: justify; hyphens: auto; margin-bottom: 40px; font-size: 1.15rem; line-height: 1.8; color: #cbd5e1; }
 
-        /* BOTÕES */
+        /* BOTÕES MESTRE */
         .btn { 
-            display: inline-block; padding: 15px 30px; background: transparent; 
-            border: 1px solid var(--cyan); color: var(--cyan); border-radius: 4px; 
+            display: inline-block; padding: 16px 32px; background: transparent; 
+            border: 1px solid var(--cyan); color: var(--cyan); border-radius: 6px; 
             font-family: 'Fira Code', monospace; transition: var(--transicao); 
-            width: max-content; font-size: 0.95rem; margin-top: 20px;
+            width: max-content; font-size: 1rem; margin-top: 10px;
         }
-        .btn:hover, .btn-outline:hover { background: rgba(100, 255, 218, 0.1); transform: translateY(-3px); }
+        .btn:hover { 
+            background: rgba(100, 255, 218, 0.1); transform: translateY(-4px); 
+            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.2); 
+        }
         
         .btn-outline { 
             display: flex; align-items: center; justify-content: center;
-            padding: 15px 25px; border: 1px solid rgba(100, 255, 218, 0.3); color: var(--white); 
-            border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 0.95rem; 
-            transition: var(--transicao); width: 100%;
+            padding: 16px 28px; border: 1px solid var(--navy-border); color: var(--white); 
+            border-radius: 6px; font-family: 'Fira Code', monospace; font-size: 1rem; 
+            transition: var(--transicao); width: 100%; 
+            background: var(--navy-surface); backdrop-filter: blur(10px);
         }
-        .btn-outline svg { width: 24px; height: 24px; margin-right: 10px; fill: currentColor; }
+        .btn-outline svg { width: 24px; height: 24px; margin-right: 12px; fill: currentColor; }
         
-        /* DESTAQUE WHATSAPP FOOTER */
-        .btn-whatsapp {
-            border-color: #25D366;
-            color: #25D366;
-            background: rgba(37, 211, 102, 0.05);
-        }
+        .btn-whatsapp { border-color: rgba(37, 211, 102, 0.4); color: #25D366; background: rgba(37, 211, 102, 0.05); }
         .btn-whatsapp:hover {
-            background: rgba(37, 211, 102, 0.15);
-            border-color: #25D366;
-            transform: translateY(-3px);
+            background: rgba(37, 211, 102, 0.15); border-color: #25D366;
+            transform: translateY(-4px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.25); color: #fff;
         }
 
-        @media (min-width: 768px) {
-            .btn-outline { width: auto; }
+        .btn-instagram {
+            border: 1px solid transparent;
+            background: linear-gradient(var(--navy-base), var(--navy-base)) padding-box,
+                        linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) border-box;
+            color: #e6683c;
+        }
+        .btn-instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) border-box;
+            color: var(--white); transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(220, 39, 67, 0.35); 
         }
 
-        /* HABILIDADES */
-        .habilidades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        @media (min-width: 768px) { .btn-outline { width: auto; } }
+
+        /* CARDS GLASSMORPHISM */
+        .habilidades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        
         .card { 
-            background-color: var(--navy-light); padding: 30px; border-radius: 8px; 
-            transition: var(--transicao); border: 1px solid transparent; 
-            display: flex; flex-direction: column;
+            background: var(--navy-surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            padding: 35px; border-radius: 12px; border: 1px solid var(--navy-border);
+            transition: var(--transicao); display: flex; flex-direction: column; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
-        .card:hover { transform: translateY(-5px); border-color: var(--cyan); }
-        .card h3 { color: var(--cyan); margin-bottom: 20px; font-size: 1.2rem; }
+        .card:hover { 
+            transform: translateY(-8px); border-color: rgba(100, 255, 218, 0.4); 
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 0 0 25px rgba(100, 255, 218, 0.15);
+            background: rgba(17, 34, 64, 0.65);
+        }
+        .card h3 { color: var(--cyan); margin-bottom: 25px; font-size: 1.3rem; }
         .card ul { list-style: none; flex-grow: 1; }
-        .card ul li { position: relative; padding-left: 20px; margin-bottom: 12px; font-size: 0.95rem; }
-        .card ul li::before { content: "▹"; position: absolute; left: 0; color: var(--cyan); }
+        .card ul li { position: relative; padding-left: 24px; margin-bottom: 14px; font-size: 1rem; color: #cbd5e1; }
+        .card ul li::before { content: "▹"; position: absolute; left: 0; color: var(--cyan); font-weight: bold; }
 
         /* FORMAÇÃO */
         .formacao-block {
-            background-color: var(--navy-light);
-            border-top: 3px solid var(--cyan);
-            border-radius: 8px;
-            padding: 40px;
-            box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+            background: var(--navy-surface); backdrop-filter: blur(12px);
+            border: 1px solid var(--navy-border); border-top: 4px solid var(--cyan);
+            border-radius: 12px; padding: 45px; transition: var(--transicao);
+            box-shadow: 0 10px 30px -15px rgba(0,0,0, 0.5);
         }
-        .formacao-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 10px;
+        .formacao-block:hover {
+            border-color: rgba(100, 255, 218, 0.4); border-top: 4px solid var(--cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0, 0.6), 0 0 30px rgba(100, 255, 218, 0.1);
         }
-        .formacao-header h3 { font-size: clamp(1.2rem, 3vw, 1.5rem); color: var(--white); margin: 0; }
+        .formacao-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; }
+        .formacao-header h3 { font-size: clamp(1.3rem, 4vw, 1.7rem); color: var(--white); margin: 0; }
         .badge-status {
-            background: rgba(100, 255, 218, 0.1);
-            color: var(--cyan);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.85rem;
-            border: 1px solid rgba(100, 255, 218, 0.3);
-            white-space: nowrap;
+            background: rgba(100, 255, 218, 0.1); color: var(--cyan);
+            padding: 8px 16px; border-radius: 30px; font-family: 'Fira Code', monospace;
+            font-size: 0.85rem; border: 1px solid rgba(100, 255, 218, 0.3); white-space: nowrap; letter-spacing: 0.5px;
         }
-        .instituicao { color: var(--cyan); font-family: 'Fira Code', monospace; font-size: 0.95rem; margin-bottom: 20px; display: block; }
+        .instituicao { color: var(--cyan); font-family: 'Fira Code', monospace; font-size: 1.05rem; margin-bottom: 25px; display: block; }
         
-        .pilulas-tech { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+        .pilulas-tech { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
         .pilulas-tech span {
-            border: 1px solid var(--text-gray);
-            color: var(--text-gray);
-            padding: 6px 14px;
-            border-radius: 4px;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.8rem;
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-gray); padding: 8px 16px; border-radius: 6px;
+            font-family: 'Fira Code', monospace; font-size: 0.85rem; transition: var(--transicao);
         }
+        .pilulas-tech span:hover { color: var(--cyan); border-color: rgba(100, 255, 218, 0.3); background: rgba(100, 255, 218, 0.05); }
 
         /* PROJETOS */
-        .projetos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        @media (min-width: 1024px) {
-            .projetos-grid { grid-template-columns: repeat(2, 1fr); }
-        }
+        .projetos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        @media (min-width: 1024px) { .projetos-grid { grid-template-columns: repeat(2, 1fr); } }
         .projetos-grid .card p { flex-grow: 1; }
         
         .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
-        .tags span { 
-            background-color: var(--navy); color: var(--cyan); 
-            padding: 5px 10px; border-radius: 4px; 
-            font-family: 'Fira Code', monospace; font-size: 0.8rem; 
-        }
+        .tags span { background-color: rgba(100, 255, 218, 0.08); color: var(--cyan); padding: 6px 12px; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 0.8rem; }
 
         /* CONTATO */
-        .contact-links { display: flex; justify-content: center; flex-direction: column; gap: 15px; max-width: 400px; margin: 0 auto; }
+        .contact-links { display: flex; justify-content: center; flex-direction: column; gap: 20px; max-width: 400px; margin: 0 auto; }
         @media (min-width: 768px) { .contact-links { flex-direction: row; max-width: 100%; } }
         
-        footer { text-align: center; padding: 25px; font-family: 'Fira Code', monospace; font-size: 0.8rem; border-top: 1px solid var(--navy-light); margin-top: 60px; }
+        footer { text-align: center; padding: 30px 25px 50px 25px; font-family: 'Fira Code', monospace; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 80px; color: var(--text-gray); }
 
         /* MENU MOBILE */
         @media (max-width: 768px) {
-            .menu-toggle { 
-                display: flex; 
-                align-items: center; 
-                justify-content: center; 
-            }
-            
-            nav {
-                position: absolute;
-                top: 80px;
-                left: 0;
-                width: 100%;
-            }
-
+            .menu-toggle { display: flex; align-items: center; justify-content: center; }
+            nav { position: absolute; top: 80px; left: 0; width: 100%; }
             .nav-links { 
-                flex-direction: column; 
-                background-color: var(--navy-light); 
-                padding: 20px 0; 
-                text-align: center; 
-                box-shadow: 0 10px 30px -10px rgba(2,12,27,0.7);
-                clip-path: circle(0% at 100% 0);
-                transition: clip-path 0.4s ease-out;
+                flex-direction: column; background-color: rgba(3, 7, 18, 0.95); backdrop-filter: blur(16px);
+                padding: 30px 0; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+                clip-path: circle(0% at 100% 0); transition: clip-path 0.5s cubic-bezier(0.86, 0, 0.07, 1);
                 opacity: 0; visibility: hidden;
-                width: 100%;
             }
-            .nav-links.active { 
-                clip-path: circle(150% at 100% 0);
-                opacity: 1; visibility: visible;
-            }
+            .nav-links.active { clip-path: circle(150% at 100% 0); opacity: 1; visibility: visible; }
         }
     </style>
 </head>
 <body>
 
-    <!-- SVG SPRITE -->
+    <div class="aurora-bg"></div>
+
     <svg style="display: none;" xmlns="http://www.w3.org/2000/svg">
-        <!-- Ícone Oficial do WhatsApp com as proporções da marca -->
+        
+        <!-- VETORIZAÇÃO DA LOGO MONARCH (MAJIN + COROA) -->
+        <!-- Arquitetura matemática baseada 100% na foto enviada, sem necessidade de arquivos externos -->
+        <symbol id="icon-monarch" viewBox="0 0 100 100">
+            <!-- Coroa Superior -->
+            <polygon points="28,38 40,42 50,15 60,42 72,38 63,52 37,52" fill="currentColor"/>
+            <!-- Base da Coroa -->
+            <rect x="37" y="56" width="26" height="4" fill="currentColor" rx="1"/>
+            <!-- O M Majin Estilizado -->
+            <path d="M 50,95 
+                     L 37,55 
+                     Q 30,40 22,60 
+                     Q 15,80 8,65 
+                     Q 15,35 35,45 
+                     L 50,80 
+                     L 65,45 
+                     Q 85,35 92,65 
+                     Q 85,80 78,60 
+                     Q 70,40 63,55 
+                     Z" fill="currentColor"/>
+        </symbol>
+
         <symbol id="icon-whatsapp-oficial" viewBox="0 0 24 24">
             <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
         </symbol>
@@ -266,9 +302,10 @@
             <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </symbol>
+        <!-- ÍCONE DE EMAIL CORRIGIDO (Zero bugs de formatação) -->
         <symbol id="icon-email" viewBox="0 0 24 24">
-            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="2" y="4" width="20" height="16" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 6l10 7 10-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
         <symbol id="icon-menu" viewBox="0 0 24 24">
             <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M4 6h16M4 18h16"/>
@@ -279,7 +316,13 @@
     </svg>
 
     <header>
-        <a href="#inicio" class="logo">Adison<span>.</span></a>
+        <a href="#inicio" class="logo">
+            <!-- A LOGO VETORIAL INJETADA DIRETAMENTE NA FRENTE DO NOME -->
+            <svg class="monarch-icon" viewBox="0 0 100 100">
+                <use href="#icon-monarch"></use>
+            </svg>
+            Adison<span>.</span>
+        </a>
         
         <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-list">
             <svg id="menu-icon"><use href="#icon-menu"></use></svg>
@@ -304,8 +347,6 @@
         <p class="resumo-texto">
             Sou estudante do Técnico em Desenvolvimento de Sistemas e atuo na rotina operacional de oficina. Uno a lógica do código com a base de funcionamento de máquinas para modelar sistemas úteis e soluções sem burocracia.
         </p>
-
-        <!-- Contatos removidos daqui para focar na conversão técnica -->
         <a href="#projetos" class="btn">Explorar Projetos</a>
     </section>
 
@@ -408,15 +449,14 @@
         <h2 class="section-title center">Conecte-se</h2>
         <p class="center-text">Aberto a serviços, reparos e frentes de trabalho sob demanda.</p>
         <div class="contact-links">
-            <!-- Botão do WhatsApp reestruturado com a cor oficial -->
             <a href="https://wa.me/5538998560760" target="_blank" class="btn-outline btn-whatsapp">
-                <svg><use href="#icon-whatsapp-oficial"></use></svg> WhatsApp
+                <svg><use href="#icon-whatsapp-oficial"></use></svg> <span>WhatsApp</span>
             </a>
-            <a href="https://www.instagram.com/Adison_juneo" target="_blank" class="btn-outline">
-                <svg><use href="#icon-instagram"></use></svg> Instagram
+            <a href="https://www.instagram.com/Adison_juneo" target="_blank" class="btn-outline btn-instagram">
+                <svg><use href="#icon-instagram"></use></svg> <span>Instagram</span>
             </a>
             <a href="mailto:adisonjuneo@gmail.com" class="btn-outline">
-                <svg><use href="#icon-email"></use></svg> E-mail
+                <svg><use href="#icon-email"></use></svg> <span>E-mail</span>
             </a>
         </div>
     </section>
