@@ -114,7 +114,7 @@
             padding: 16px 28px; border: 1px solid var(--navy-border); color: var(--white); 
             border-radius: 6px; font-family: 'Fira Code', monospace; font-size: 1rem; 
             transition: var(--transicao); width: 100%; 
-            background: var(--navy-surface); 
+            background: var(--navy-surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
             cursor: pointer; position: relative; z-index: 50; 
             -webkit-tap-highlight-color: transparent;
         }
@@ -123,7 +123,12 @@
         .btn-outline span { font-weight: 600; pointer-events: none; }
         
         .btn-whatsapp { border-color: rgba(37, 211, 102, 0.4); color: #25D366; background: rgba(37, 211, 102, 0.05); }
-        .btn-instagram { color: #e6683c; border-color: rgba(230, 104, 60, 0.4); background: rgba(230, 104, 60, 0.05); }
+        .btn-instagram {
+            border: 1px solid transparent;
+            background: linear-gradient(var(--navy-base), var(--navy-base)) padding-box,
+                        linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) border-box;
+            color: #e6683c;
+        }
 
         @media (min-width: 768px) { .btn-outline { width: auto; } }
 
