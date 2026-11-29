@@ -29,7 +29,7 @@
             overflow-x: hidden;
         }
 
-        /* Acessibilidade: Outline claro ao navegar por teclado */
+        /* Acessibilidade */
         :focus-visible {
             outline: 2px dashed var(--cyan);
             outline-offset: 4px;
@@ -60,7 +60,7 @@
             border-bottom: 1px solid var(--navy-light);
         }
 
-        .logo { font-size: 1.5rem; font-weight: 800; color: var(--white); }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--white); display: flex; align-items: center; }
         .logo span { color: var(--cyan); }
         .logo:hover { opacity: 0.8; }
 
@@ -68,9 +68,24 @@
         .nav-links a { font-family: 'Fira Code', monospace; font-size: 0.9rem; color: var(--white); }
         .nav-links a:hover { color: var(--cyan); }
 
-        .menu-toggle { display: none; color: var(--cyan); padding: 10px; }
-        /* CORREÇÃO DO ALINHAMENTO DO ÍCONE: Garantir que o SVG não crie espaçamento extra */
-        .menu-toggle svg { stroke: currentColor; width: 30px; height: 30px; display: block; }
+        /* REENGENHARIA DO BOTÃO PARA BLINDAR ALINHAMENTO */
+        .menu-toggle { 
+            display: none; 
+            color: var(--cyan); 
+            background: transparent;
+            border: none;
+            padding: 5px; 
+            margin: 0;
+            cursor: pointer;
+            line-height: 0; /* Extermina espaços fantasmas de texto */
+            -webkit-tap-highlight-color: transparent;
+        }
+        .menu-toggle svg { 
+            stroke: currentColor; 
+            width: 32px; 
+            height: 32px; 
+            display: block; 
+        }
 
         /* SEÇÕES BASE */
         section { 
@@ -155,7 +170,7 @@
             .btn-outline { width: auto; }
         }
 
-        /* HABILIDADES (GRID) */
+        /* HABILIDADES */
         .habilidades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
         .card { 
             background-color: var(--navy-light); padding: 30px; border-radius: 8px; 
@@ -168,7 +183,7 @@
         .card ul li { position: relative; padding-left: 20px; margin-bottom: 12px; font-size: 0.95rem; }
         .card ul li::before { content: "▹"; position: absolute; left: 0; color: var(--cyan); }
 
-        /* FORMAÇÃO (BLOCO MONOLÍTICO DE AUTORIDADE) */
+        /* FORMAÇÃO */
         .formacao-block {
             background-color: var(--navy-light);
             border-top: 3px solid var(--cyan);
@@ -207,10 +222,9 @@
             font-size: 0.8rem;
         }
 
-        /* PROJETOS (GRID SIMÉTRICO) */
+        /* PROJETOS */
         .projetos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
         @media (min-width: 1024px) {
-            /* Força grade 2x2 em telas grandes para 4 projetos */
             .projetos-grid { grid-template-columns: repeat(2, 1fr); }
         }
         .projetos-grid .card p { flex-grow: 1; }
@@ -228,17 +242,34 @@
         
         footer { text-align: center; padding: 25px; font-family: 'Fira Code', monospace; font-size: 0.8rem; border-top: 1px solid var(--navy-light); margin-top: 60px; }
 
-        /* MENU MOBILE */
+        /* MENU MOBILE - ISOLAMENTO DA VARIÁVEL DE ERRO */
         @media (max-width: 768px) {
-            .menu-toggle { display: block; }
+            .menu-toggle { 
+                display: flex; 
+                align-items: center; 
+                justify-content: center; 
+            }
+            
+            nav {
+                /* SOLUÇÃO: Retira a tag nav do fluxo flexível do header. 
+                   Isso faz com que o header distribua o espaço (space-between) 
+                   APENAS entre a logo (esquerda) e o botão (direita), cravando o alinhamento. */
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+            }
+
             .nav-links { 
-                position: absolute; top: 80px; left: 0; width: 100%; 
-                background-color: var(--navy-light); padding: 20px 0; 
-                flex-direction: column; text-align: center; 
+                flex-direction: column; 
+                background-color: var(--navy-light); 
+                padding: 20px 0; 
+                text-align: center; 
                 box-shadow: 0 10px 30px -10px rgba(2,12,27,0.7);
                 clip-path: circle(0% at 100% 0);
                 transition: clip-path 0.4s ease-out;
                 opacity: 0; visibility: hidden;
+                width: 100%;
             }
             .nav-links.active { 
                 clip-path: circle(150% at 100% 0);
