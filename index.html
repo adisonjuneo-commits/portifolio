@@ -7,15 +7,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Paleta e Efeitos Psicológicos */
             --navy-base: #030712;      
             --navy-surface: rgba(17, 34, 64, 0.45); 
             --navy-border: rgba(100, 255, 218, 0.15); 
-            
             --cyan: #64ffda;           
             --white: #f8fafc;          
             --text-gray: #94a3b8;      
-            
             --transicao: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
@@ -31,30 +28,24 @@
             position: relative;
         }
 
-        /* MATRIZ DE ENGENHARIA (Grid de Fundo) */
+        /* MATRIZ DE ENGENHARIA */
         body::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background-size: 40px 40px;
             background-image: 
                 linear-gradient(to right, rgba(100, 255, 218, 0.03) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(100, 255, 218, 0.03) 1px, transparent 1px);
-            z-index: -2;
-            pointer-events: none;
+            z-index: -2; pointer-events: none;
         }
 
-        /* AURORA DINÂMICA (Pulso Térmico) */
+        /* AURORA DINÂMICA */
         .aurora-bg {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            z-index: -1;
-            pointer-events: none;
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1; pointer-events: none;
             background: 
                 radial-gradient(circle at 15% 30%, rgba(100, 255, 218, 0.05) 0%, transparent 40%),
                 radial-gradient(circle at 85% 70%, rgba(37, 99, 235, 0.06) 0%, transparent 45%);
-            filter: blur(80px);
-            animation: pulse 12s ease-in-out infinite alternate;
+            filter: blur(80px); animation: pulse 12s ease-in-out infinite alternate;
         }
 
         @keyframes pulse {
@@ -65,71 +56,37 @@
         :focus-visible { outline: 2px dashed var(--cyan); outline-offset: 4px; }
 
         .texto-justificado p {
-            text-align: justify;
-            hyphens: auto; -webkit-hyphens: auto; -ms-hyphens: auto; word-break: break-word;
+            text-align: justify; hyphens: auto; -webkit-hyphens: auto; -ms-hyphens: auto; word-break: break-word;
             margin-bottom: 15px; font-size: 1.05rem;
         }
 
         h1, h2, h3 { color: var(--white); line-height: 1.2; letter-spacing: -0.02em; }
         a { text-decoration: none; color: inherit; transition: var(--transicao); }
-        
-        button { 
-            background: none; border: none; cursor: pointer; 
-            -webkit-tap-highlight-color: transparent; outline: none; 
-        }
+        button { background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
 
         /* HEADER E NAVEGAÇÃO */
         header {
-            position: fixed;
-            top: 0; width: 100%; height: 80px;
-            background-color: rgba(3, 7, 18, 0.65); 
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            position: fixed; top: 0; width: 100%; height: 80px;
+            background-color: rgba(3, 7, 18, 0.65); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 0 5%; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center; padding: 0 5%; z-index: 1000;
         }
 
-        .logo { 
-            font-size: 1.5rem; font-weight: 800; color: var(--white); 
-            display: flex; align-items: center; gap: 12px;
-            position: relative; transition: var(--transicao);
-            z-index: 1001; /* Garante clique sobrepondo menu */
-        }
-        
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--white); display: flex; align-items: center; gap: 12px; position: relative; transition: var(--transicao); z-index: 1001; }
         .logo span { color: var(--cyan); pointer-events: none; }
         
-        .logo:hover
         .logo:hover { color: var(--cyan); }
 
         .nav-links { display: flex; gap: 30px; list-style: none; }
         .nav-links a { font-family: 'Fira Code', monospace; font-size: 0.9rem; color: var(--text-gray); transition: var(--transicao); position: relative; z-index: 2; display: block;}
-        .nav-links a:hover { color: var(--cyan); text-shadow: 0 0 8px rgba(100, 255, 218, 0.4); }
-
-        .menu-toggle { 
-            display: none; color: var(--cyan); background: transparent; border: none;
-            padding: 5px; margin: 0; cursor: pointer; line-height: 0; 
-            -webkit-tap-highlight-color: transparent;
-            position: relative; z-index: 1001;
-        }
-        .menu-toggle svg { stroke: currentColor; width: 32px; height: 32px; display: block; transition: var(--transicao); pointer-events: none; }
         
+        .menu-toggle { display: none; color: var(--cyan); background: transparent; border: none; padding: 5px; margin: 0; cursor: pointer; line-height: 0; -webkit-tap-highlight-color: transparent; position: relative; z-index: 1001; }
+        .menu-toggle svg { stroke: currentColor; width: 32px; height: 32px; display: block; transition: var(--transicao); pointer-events: none; }
         .nav-links.active ~ .menu-toggle svg { transform: rotate(90deg); }
 
-        section { 
-            padding: 120px 5% 60px 5%; max-width: 1100px; margin: 0 auto; 
-            scroll-margin-top: 80px; position: relative; z-index: 10;
-        }
-        
-        .section-title { 
-            font-size: clamp(1.75rem, 5vw, 2.25rem); margin-bottom: 50px; 
-            display: flex; align-items: center; font-weight: 800; pointer-events: none;
-        }
-        .section-title::after { 
-            content: ""; flex-grow: 1; height: 1px; 
-            background: linear-gradient(90deg, rgba(100, 255, 218, 0.2), transparent); 
-            margin-left: 20px; max-width: 300px; 
-        }
+        section { padding: 120px 5% 60px 5%; max-width: 1100px; margin: 0 auto; scroll-margin-top: 80px; position: relative; z-index: 10; }
+        .section-title { font-size: clamp(1.75rem, 5vw, 2.25rem); margin-bottom: 50px; display: flex; align-items: center; font-weight: 800; pointer-events: none; }
+        .section-title::after { content: ""; flex-grow: 1; height: 1px; background: linear-gradient(90deg, rgba(100, 255, 218, 0.2), transparent); margin-left: 20px; max-width: 300px; }
         .center { justify-content: center; }
         .center::after { display: none; }
         .center-text { text-align: center; max-width: 600px; margin: 0 auto 30px auto; }
@@ -142,19 +99,14 @@
         .resumo-texto { max-width: 700px; text-align: justify; hyphens: auto; margin-bottom: 40px; font-size: 1.15rem; line-height: 1.8; color: #cbd5e1; }
 
         /* ========================================================================= */
-        /* BLINDAGEM DE CLIQUES NOS BOTÕES (Z-INDEX E HITBOX)                        */
+        /* BOTÕES MESTRE E CONTATO (Z-INDEX 50 E CLIQUE GARANTIDO)                   */
         /* ========================================================================= */
         .btn { 
             display: inline-block; padding: 16px 32px; background: transparent; 
             border: 1px solid var(--cyan); color: var(--cyan); border-radius: 6px; 
             font-family: 'Fira Code', monospace; transition: var(--transicao); 
-            width: max-content; font-size: 1rem; margin-top: 10px;
-            cursor: pointer; position: relative; z-index: 50; /* Puxa para a frente de tudo */
-            -webkit-tap-highlight-color: transparent;
-        }
-        .btn:hover { 
-            background: rgba(100, 255, 218, 0.1); transform: translateY(-4px); 
-            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.2); 
+            width: max-content; font-size: 1rem; margin-top: 10px; cursor: pointer;
+            -webkit-tap-highlight-color: transparent; position: relative; z-index: 50; 
         }
         
         .btn-outline { 
@@ -162,102 +114,60 @@
             padding: 16px 28px; border: 1px solid var(--navy-border); color: var(--white); 
             border-radius: 6px; font-family: 'Fira Code', monospace; font-size: 1rem; 
             transition: var(--transicao); width: 100%; 
-            background: var(--navy-surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            cursor: pointer; position: relative; z-index: 50; /* Força o clique no WebKit/Mobile */
+            background: var(--navy-surface); 
+            cursor: pointer; position: relative; z-index: 50; 
             -webkit-tap-highlight-color: transparent;
         }
-        /* Bloqueia o clique nos filhos para que a tag <a> capture 100% da interação no celular */
+        
+        /* Bloqueia os filhos de roubar o clique da tag A principal no celular */
         .btn-outline svg { width: 24px; height: 24px; margin-right: 12px; fill: currentColor; pointer-events: none; }
-        .btn-outline span { pointer-events: none; font-weight: 600; }
+        .btn-outline span { font-weight: 600; pointer-events: none; }
         
         .btn-whatsapp { border-color: rgba(37, 211, 102, 0.4); color: #25D366; background: rgba(37, 211, 102, 0.05); }
-        .btn-whatsapp:hover {
-            background: rgba(37, 211, 102, 0.15); border-color: #25D366;
-            transform: translateY(-4px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.25); color: #fff;
-        }
-
-        .btn-instagram {
-            border: 1px solid transparent;
-            background: linear-gradient(var(--navy-base), var(--navy-base)) padding-box,
-                        linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) border-box;
-            color: #e6683c;
-        }
-        .btn-instagram:hover {
-            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) border-box;
-            color: var(--white); transform: translateY(-4px);
-            box-shadow: 0 8px 25px rgba(220, 39, 67, 0.35); 
-        }
+        .btn-instagram { color: #e6683c; border-color: rgba(230, 104, 60, 0.4); background: rgba(230, 104, 60, 0.05); }
 
         @media (min-width: 768px) { .btn-outline { width: auto; } }
 
-        /* CARDS GLASSMORPHISM */
+        /* CARDS */
         .habilidades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
-        
         .card { 
             background: var(--navy-surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
             padding: 35px; border-radius: 12px; border: 1px solid var(--navy-border);
             transition: var(--transicao); display: flex; flex-direction: column; 
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); position: relative; z-index: 5;
         }
-        .card:hover { 
-            transform: translateY(-8px); border-color: rgba(100, 255, 218, 0.4); 
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 0 0 25px rgba(100, 255, 218, 0.15);
-            background: rgba(17, 34, 64, 0.65); z-index: 10;
-        }
         .card h3 { color: var(--cyan); margin-bottom: 25px; font-size: 1.3rem; }
         .card ul { list-style: none; flex-grow: 1; }
         .card ul li { position: relative; padding-left: 24px; margin-bottom: 14px; font-size: 1rem; color: #cbd5e1; }
         .card ul li::before { content: "▹"; position: absolute; left: 0; color: var(--cyan); font-weight: bold; }
 
-        /* FORMAÇÃO */
         .formacao-block {
             background: var(--navy-surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--navy-border); border-top: 4px solid var(--cyan);
             border-radius: 12px; padding: 45px; transition: var(--transicao);
             box-shadow: 0 10px 30px -15px rgba(0,0,0, 0.5); position: relative; z-index: 5;
         }
-        .formacao-block:hover {
-            border-color: rgba(100, 255, 218, 0.4); border-top: 4px solid var(--cyan);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px -10px rgba(0,0,0, 0.6), 0 0 30px rgba(100, 255, 218, 0.1);
-        }
         .formacao-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; }
         .formacao-header h3 { font-size: clamp(1.3rem, 4vw, 1.7rem); color: var(--white); margin: 0; }
-        .badge-status {
-            background: rgba(100, 255, 218, 0.1); color: var(--cyan);
-            padding: 8px 16px; border-radius: 30px; font-family: 'Fira Code', monospace;
-            font-size: 0.85rem; border: 1px solid rgba(100, 255, 218, 0.3); white-space: nowrap; letter-spacing: 0.5px;
-        }
+        .badge-status { background: rgba(100, 255, 218, 0.1); color: var(--cyan); padding: 8px 16px; border-radius: 30px; font-family: 'Fira Code', monospace; font-size: 0.85rem; border: 1px solid rgba(100, 255, 218, 0.3); white-space: nowrap; letter-spacing: 0.5px; }
         .instituicao { color: var(--cyan); font-family: 'Fira Code', monospace; font-size: 1.05rem; margin-bottom: 25px; display: block; }
-        
         .pilulas-tech { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-        .pilulas-tech span {
-            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
-            color: var(--text-gray); padding: 8px 16px; border-radius: 6px;
-            font-family: 'Fira Code', monospace; font-size: 0.85rem; transition: var(--transicao);
-        }
-        .pilulas-tech span:hover { color: var(--cyan); border-color: rgba(100, 255, 218, 0.3); background: rgba(100, 255, 218, 0.05); }
-
-        /* PROJETOS */
+        .pilulas-tech span { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); color: var(--text-gray); padding: 8px 16px; border-radius: 6px; font-family: 'Fira Code', monospace; font-size: 0.85rem; transition: var(--transicao); }
+        
         .projetos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
         @media (min-width: 1024px) { .projetos-grid { grid-template-columns: repeat(2, 1fr); } }
         .projetos-grid .card p { flex-grow: 1; }
-        
         .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
         .tags span { background-color: rgba(100, 255, 218, 0.08); color: var(--cyan); padding: 6px 12px; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 0.8rem; }
 
-        /* CONTATO - Isolamento Absoluto de Z-Index */
         .contact-links { display: flex; justify-content: center; flex-direction: column; gap: 20px; max-width: 400px; margin: 0 auto; position: relative; z-index: 50; }
         @media (min-width: 768px) { .contact-links { flex-direction: row; max-width: 100%; } }
         
         footer { text-align: center; padding: 30px 25px 50px 25px; font-family: 'Fira Code', monospace; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 80px; color: var(--text-gray); position: relative; z-index: 10; }
 
         /* ========================================================================= */
-        /* ISOLAMENTO TÁTIL PARA MOBILE (RESOLUÇÃO DEFINITIVA DO BUG)                */
+        /* ISOLAMENTO DE ANIMAÇÕES TÁTEIS (EVITA O DUPLO-CLIQUE NO SAFARI/IOS)       */
         /* ========================================================================= */
-        /* A Media Query (hover: hover) detecta se o dispositivo usa MOUSE. 
-           Só injeta os efeitos de transformação e mudança de cor agressiva nos 
-           botões de contato se NÃO for celular. Assim o Safari não retém o primeiro toque. */
         @media (hover: hover) {
             .nav-links a:hover { color: var(--cyan); text-shadow: 0 0 8px rgba(100, 255, 218, 0.4); }
             .btn:hover { background: rgba(100, 255, 218, 0.1); transform: translateY(-4px); box-shadow: 0 8px 25px rgba(100, 255, 218, 0.2); }
@@ -277,7 +187,7 @@
             .formacao-block:hover { border-color: rgba(100, 255, 218, 0.4); transform: translateY(-5px); box-shadow: 0 20px 40px -10px rgba(0,0,0, 0.6), 0 0 30px rgba(100, 255, 218, 0.1); }
             .pilulas-tech span:hover { color: var(--cyan); border-color: rgba(100, 255, 218, 0.3); background: rgba(100, 255, 218, 0.05); }
         }
-        /* Para que o botão no celular ainda reaja um pouco quando tocado, mas sem travar o redirecionamento: */
+        /* Ajuste tátil direto para não segurar o estado ativo */
         .btn-outline:active, .btn:active { opacity: 0.6; transform: scale(0.97); }
 
         /* MENU MOBILE */
