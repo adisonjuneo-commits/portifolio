@@ -252,6 +252,34 @@
         
         footer { text-align: center; padding: 30px 25px 50px 25px; font-family: 'Fira Code', monospace; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 80px; color: var(--text-gray); position: relative; z-index: 10; }
 
+        /* ========================================================================= */
+        /* ISOLAMENTO TÁTIL PARA MOBILE (RESOLUÇÃO DEFINITIVA DO BUG)                */
+        /* ========================================================================= */
+        /* A Media Query (hover: hover) detecta se o dispositivo usa MOUSE. 
+           Só injeta os efeitos de transformação e mudança de cor agressiva nos 
+           botões de contato se NÃO for celular. Assim o Safari não retém o primeiro toque. */
+        @media (hover: hover) {
+            .nav-links a:hover { color: var(--cyan); text-shadow: 0 0 8px rgba(100, 255, 218, 0.4); }
+            .btn:hover { background: rgba(100, 255, 218, 0.1); transform: translateY(-4px); box-shadow: 0 8px 25px rgba(100, 255, 218, 0.2); }
+            
+            .btn-whatsapp:hover { 
+                background: rgba(37, 211, 102, 0.15); border-color: #25D366; 
+                transform: translateY(-4px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.25); color: #fff; 
+            }
+            .btn-instagram:hover {
+                background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) border-box;
+                border-color: transparent;
+                color: var(--white); transform: translateY(-4px);
+                box-shadow: 0 8px 25px rgba(220, 39, 67, 0.35); 
+            }
+            
+            .card:hover { transform: translateY(-8px); border-color: rgba(100, 255, 218, 0.4); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 0 0 25px rgba(100, 255, 218, 0.15); background: rgba(17, 34, 64, 0.65); z-index: 10; }
+            .formacao-block:hover { border-color: rgba(100, 255, 218, 0.4); transform: translateY(-5px); box-shadow: 0 20px 40px -10px rgba(0,0,0, 0.6), 0 0 30px rgba(100, 255, 218, 0.1); }
+            .pilulas-tech span:hover { color: var(--cyan); border-color: rgba(100, 255, 218, 0.3); background: rgba(100, 255, 218, 0.05); }
+        }
+        /* Para que o botão no celular ainda reaja um pouco quando tocado, mas sem travar o redirecionamento: */
+        .btn-outline:active, .btn:active { opacity: 0.6; transform: scale(0.97); }
+
         /* MENU MOBILE */
         @media (max-width: 768px) {
             .menu-toggle { display: flex; align-items: center; justify-content: center; }
@@ -422,7 +450,7 @@
             <a href="https://wa.me/5538998560760" target="_blank" class="btn-outline btn-whatsapp">
                 <svg><use href="#icon-whatsapp-oficial"></use></svg> <span>WhatsApp</span>
             </a>
-            <a href="https://www.instagram.com/Adison_juneo" target="_blank" class="btn-outline btn-instagram">
+            <a href="https://www.instagram.com/adison_juneo" target="_blank" class="btn-outline btn-instagram">
                 <svg><use href="#icon-instagram"></use></svg> <span>Instagram</span>
             </a>
             <a href="mailto:adisonjuneo@gmail.com" class="btn-outline">
