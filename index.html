@@ -12,17 +12,27 @@
             --cyan: #64ffda;
             --white: #e6f1ff;
             --text-gray: #8892b0;
+            --transicao: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             background-color: var(--navy);
             color: var(--text-gray);
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
-            scroll-behavior: smooth;
             overflow-x: hidden;
+        }
+
+        /* Acessibilidade: Outline claro ao navegar por teclado */
+        :focus-visible {
+            outline: 2px dashed var(--cyan);
+            outline-offset: 4px;
         }
 
         .texto-justificado p {
@@ -35,9 +45,11 @@
             font-size: 1.05rem;
         }
 
-        h1, h2, h3 { color: var(--white); }
-        a { text-decoration: none; color: inherit; }
+        h1, h2, h3 { color: var(--white); line-height: 1.2; }
+        a { text-decoration: none; color: inherit; transition: var(--transicao); }
+        button { background: none; border: none; cursor: pointer; }
 
+        /* HEADER & NAVEGAÇÃO */
         header {
             position: fixed;
             top: 0; width: 100%; height: 80px;
@@ -50,20 +62,30 @@
 
         .logo { font-size: 1.5rem; font-weight: 800; color: var(--white); }
         .logo span { color: var(--cyan); }
+        .logo:hover { opacity: 0.8; }
 
         .nav-links { display: flex; gap: 30px; list-style: none; }
-        .nav-links a { font-family: 'Fira Code', monospace; font-size: 0.9rem; color: var(--white); transition: color 0.3s; }
+        .nav-links a { font-family: 'Fira Code', monospace; font-size: 0.9rem; color: var(--white); }
         .nav-links a:hover { color: var(--cyan); }
 
-        .menu-toggle { display: none; font-size: 1.8rem; color: var(--cyan); cursor: pointer; }
+        .menu-toggle { display: none; color: var(--cyan); padding: 10px; }
+        .menu-toggle svg { stroke: currentColor; width: 30px; height: 30px; }
 
-        section { padding: 120px 5% 60px 5%; max-width: 1100px; margin: 0 auto; }
-        .section-title { font-size: 2rem; margin-bottom: 40px; display: flex; align-items: center; }
+        /* SEÇÕES BASE */
+        section { 
+            padding: 100px 5% 60px 5%; 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            scroll-margin-top: 80px; 
+        }
+        
+        .section-title { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 40px; display: flex; align-items: center; }
         .section-title::after { content: ""; flex-grow: 1; height: 1px; background-color: var(--navy-light); margin-left: 20px; max-width: 300px; }
         .center { justify-content: center; }
         .center::after { display: none; }
         .center-text { text-align: center; max-width: 600px; margin: 0 auto 30px auto; }
 
+        /* HERO SECTION */
         .hero { 
             min-height: 100vh; 
             display: flex; 
@@ -73,8 +95,8 @@
         }
         
         .saudacao { color: var(--cyan); font-family: 'Fira Code', monospace; margin-bottom: 10px; }
-        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
-        .hero h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); color: var(--text-gray); margin-bottom: 25px; line-height: 1.2; }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; margin-bottom: 10px; color: var(--white); }
+        .hero h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); color: var(--text-gray); margin-bottom: 25px; }
         
         .resumo-texto { max-width: 700px; text-align: justify; hyphens: auto; margin-bottom: 30px; font-size: 1.1rem; }
 
@@ -89,75 +111,178 @@
         .badge-contato {
             display: inline-flex;
             align-items: center;
-            background-color: var(--navy-light);
+            background-color: transparent;
             border: 1px solid var(--navy-light);
-            padding: 10px 18px;
+            padding: 8px 16px;
             border-radius: 4px;
             font-family: 'Fira Code', monospace;
-            font-size: 0.9rem;
-            color: var(--white);
-            transition: 0.3s;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            transition: var(--transicao);
         }
 
         .badge-contato:hover {
             border-color: var(--cyan);
+            color: var(--cyan);
             background-color: rgba(100, 255, 218, 0.05);
         }
 
         .badge-contato svg { 
-            stroke: var(--cyan); 
-            margin-right: 10px; 
+            width: 16px; height: 16px;
+            margin-right: 8px; 
+            fill: currentColor; 
         }
 
-        .btn { display: inline-block; padding: 15px 30px; background: transparent; border: 1px solid var(--cyan); color: var(--cyan); border-radius: 4px; font-family: 'Fira Code', monospace; transition: 0.3s; width: max-content; }
-        .btn:hover, .btn-outline:hover { background: rgba(100, 255, 218, 0.1); }
+        /* BOTÕES */
+        .btn { 
+            display: inline-block; padding: 15px 30px; background: transparent; 
+            border: 1px solid var(--cyan); color: var(--cyan); border-radius: 4px; 
+            font-family: 'Fira Code', monospace; transition: var(--transicao); 
+            width: max-content; font-size: 0.95rem;
+        }
+        .btn:hover, .btn-outline:hover { background: rgba(100, 255, 218, 0.1); transform: translateY(-3px); }
         
         .btn-outline { 
             display: flex; align-items: center; justify-content: center;
             padding: 15px 25px; border: 1px solid rgba(100, 255, 218, 0.3); color: var(--white); 
             border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 0.95rem; 
-            transition: 0.3s; width: 100%;
+            transition: var(--transicao); width: 100%;
         }
-        .btn-outline svg { stroke: var(--cyan); margin-right: 10px; }
+        .btn-outline svg { width: 20px; height: 20px; margin-right: 10px; fill: currentColor; }
         
         @media (min-width: 768px) {
             .btn-outline { width: auto; }
         }
 
-        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .card { background-color: var(--navy-light); padding: 30px; border-radius: 8px; transition: transform 0.3s, border 0.3s; border: 1px solid transparent; }
-        .card:hover { transform: translateY(-5px); border: 1px solid var(--cyan); }
-        .card h3 { color: var(--cyan); margin-bottom: 15px; }
-        .card ul { list-style: none; }
-        .card ul li { position: relative; padding-left: 20px; margin-bottom: 10px; }
+        /* HABILIDADES (GRID) */
+        .habilidades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { 
+            background-color: var(--navy-light); padding: 30px; border-radius: 8px; 
+            transition: var(--transicao); border: 1px solid transparent; 
+            display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--cyan); }
+        .card h3 { color: var(--cyan); margin-bottom: 20px; font-size: 1.2rem; }
+        .card ul { list-style: none; flex-grow: 1; }
+        .card ul li { position: relative; padding-left: 20px; margin-bottom: 12px; font-size: 0.95rem; }
         .card ul li::before { content: "▹"; position: absolute; left: 0; color: var(--cyan); }
-        .formacao-card { background-color: transparent; border: 1px solid var(--cyan); }
-        .highlight { color: var(--cyan); font-family: 'Fira Code', monospace; font-size: 0.9rem; margin-bottom: 15px; }
 
-        .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-        .tags span { background-color: var(--navy); color: var(--text-gray); padding: 5px 10px; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 0.8rem; }
+        /* FORMAÇÃO (BLOCO MONOLÍTICO DE AUTORIDADE) */
+        .formacao-block {
+            background-color: var(--navy-light);
+            border-top: 3px solid var(--cyan);
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+        }
+        .formacao-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .formacao-header h3 { font-size: clamp(1.2rem, 3vw, 1.5rem); color: var(--white); margin: 0; }
+        .badge-status {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--cyan);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            white-space: nowrap;
+        }
+        .instituicao { color: var(--cyan); font-family: 'Fira Code', monospace; font-size: 0.95rem; margin-bottom: 20px; display: block; }
+        
+        .pilulas-tech { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+        .pilulas-tech span {
+            border: 1px solid var(--text-gray);
+            color: var(--text-gray);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+        }
 
+        /* PROJETOS (GRID SIMÉTRICO) */
+        .projetos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        @media (min-width: 1024px) {
+            /* Força grade 2x2 em telas grandes para 4 projetos */
+            .projetos-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .projetos-grid .card p { flex-grow: 1; }
+        
+        .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+        .tags span { 
+            background-color: var(--navy); color: var(--cyan); 
+            padding: 5px 10px; border-radius: 4px; 
+            font-family: 'Fira Code', monospace; font-size: 0.8rem; 
+        }
+
+        /* CONTATO */
         .contact-links { display: flex; justify-content: center; flex-direction: column; gap: 15px; max-width: 400px; margin: 0 auto; }
-        @media (min-width: 1024px) { .contact-links { flex-direction: row; max-width: 100%; } }
+        @media (min-width: 768px) { .contact-links { flex-direction: row; max-width: 100%; } }
+        
         footer { text-align: center; padding: 25px; font-family: 'Fira Code', monospace; font-size: 0.8rem; border-top: 1px solid var(--navy-light); margin-top: 60px; }
 
+        /* MENU MOBILE */
         @media (max-width: 768px) {
             .menu-toggle { display: block; }
-            .nav-links { display: none; flex-direction: column; position: absolute; top: 80px; left: 0; width: 100%; background-color: var(--navy-light); padding: 20px 0; text-align: center; box-shadow: 0 10px 30px -10px rgba(2,12,27,0.7); }
-            .nav-links.active { display: flex; }
+            .nav-links { 
+                position: absolute; top: 80px; left: 0; width: 100%; 
+                background-color: var(--navy-light); padding: 20px 0; 
+                flex-direction: column; text-align: center; 
+                box-shadow: 0 10px 30px -10px rgba(2,12,27,0.7);
+                clip-path: circle(0% at 100% 0);
+                transition: clip-path 0.4s ease-out;
+                opacity: 0; visibility: hidden;
+            }
+            .nav-links.active { 
+                clip-path: circle(150% at 100% 0);
+                opacity: 1; visibility: visible;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- SVG SPRITE: Centraliza todos os ícones para evitar repetição no código (Princípio DRY) -->
+    <svg style="display: none;" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-email" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M3 6h18M3 18h18"/>
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/>
+        </symbol>
+    </svg>
+
     <header>
-        <div class="logo">Adison<span>.</span></div>
-        <div class="menu-toggle" id="mobile-menu">☰</div>
+        <a href="#inicio" class="logo">Adison<span>.</span></a>
+        
+        <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-list">
+            <svg id="menu-icon"><use href="#icon-menu"></use></svg>
+        </button>
+
         <nav>
             <ul class="nav-links" id="nav-list">
                 <li><a href="#inicio">Início</a></li>
                 <li><a href="#sobre">Sobre</a></li>
                 <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#formacao">Formação</a></li>
                 <li><a href="#projetos">Projetos</a></li>
                 <li><a href="#contato">Contato</a></li>
             </ul>
@@ -173,17 +298,14 @@
         </p>
         
         <div class="contatos-rapidos">
-            <a href="https://wa.me/5538998560760" target="_blank" class="badge-contato">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                (38) 99856-0760
+            <a href="https://wa.me/5538998560760" target="_blank" class="badge-contato" aria-label="WhatsApp">
+                <svg><use href="#icon-whatsapp"></use></svg> (38) 99856-0760
             </a>
-            <a href="https://www.instagram.com/Adison_juneo" target="_blank" class="badge-contato">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                @Adison_juneo
+            <a href="https://www.instagram.com/Adison_juneo" target="_blank" class="badge-contato" aria-label="Instagram">
+                <svg><use href="#icon-instagram"></use></svg> @Adison_juneo
             </a>
-            <a href="mailto:adisonjuneo@gmail.com" class="badge-contato">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                adisonjuneo@gmail.com
+            <a href="mailto:adisonjuneo@gmail.com" class="badge-contato" aria-label="E-mail">
+                <svg><use href="#icon-email"></use></svg> adisonjuneo@gmail.com
             </a>
         </div>
 
@@ -204,20 +326,20 @@
 
     <section id="habilidades">
         <h2 class="section-title">Habilidades Técnicas e Práticas</h2>
-        <div class="grid-container">
+        <div class="habilidades-grid">
             <div class="card">
                 <h3>Tecnologia e Código</h3>
                 <ul>
                     <li>HTML5, CSS3 e JavaScript Puro</li>
                     <li>Estruturação de Sites e Sistemas</li>
                     <li>Arquitetura Lógica de Aplicativos</li>
-                    <li>Orquestração Logica de Inteligênçia artificial</li>
+                    <li>Orquestração Lógica de Inteligência Artificial</li>
                 </ul>
             </div>
             <div class="card">
                 <h3>Arquitetura Operacional</h3>
                 <ul>
-                    <li>Montagem e Logica de Mecanismos Basicos</li>
+                    <li>Montagem e Lógica de Mecanismos Básicos</li>
                     <li>Lógica de Sistemas Biológicos</li>
                     <li>Montagem de Circuitos Básicos</li>
                 </ul>
@@ -229,25 +351,40 @@
                     <li>Resolução Lógica de Problemas</li>
                     <li>Engenharia Social e Retórica</li>
                     <li>Aprendizado e Modelagem Visual</li>
-                    <li>Descontrução Lógica</li>
+                    <li>Desconstrução Lógica</li>
                     <li>Pensamento Sistêmico</li>
-                    <li>Engenharia Social</li>
-
                 </ul>
             </div>
         </div>
     </section>
 
-    <section id="projetos">
-        <h2 class="section-title">Formação e Projetos</h2>
+    <!-- NOVA SEÇÃO: Desacoplamento da Autoridade Acadêmica -->
+    <section id="formacao">
+        <h2 class="section-title">Infraestrutura Acadêmica</h2>
         
-        <div class="card formacao-card">
-            <h3>Técnico em Desenvolvimento de Sistemas</h3>
-            <p class="highlight">Escola Estadual Irmã Raimunda Marques (Conclusão: 2026)</p>
-            <p class="texto-justificado">Formação integrada ao Ensino Médio voltada para lógica computacional, estruturação de banco de dados e arquitetura de interfaces focadas em soluções utilitárias.</p>
+        <div class="formacao-block">
+            <div class="formacao-header">
+                <h3>Técnico em Desenvolvimento de Sistemas</h3>
+                <span class="badge-status">Conclusão: 2026</span>
+            </div>
+            <span class="instituicao">Escola Estadual Irmã Raimunda Marques</span>
+            
+            <div class="texto-justificado">
+                <p>Formação integrada ao Ensino Médio voltada para lógica computacional, estruturação de banco de dados e arquitetura de interfaces focadas em soluções utilitárias e aplicáveis ao mercado.</p>
+            </div>
+            
+            <div class="pilulas-tech">
+                <span>Lógica Computacional</span>
+                <span>Modelagem de Banco de Dados</span>
+                <span>Arquitetura de Interfaces</span>
+            </div>
         </div>
+    </section>
 
-        <div class="grid-container" style="margin-top: 30px;">
+    <section id="projetos">
+        <h2 class="section-title">Aplicações e Projetos</h2>
+        
+        <div class="projetos-grid">
             <div class="card">
                 <h3>Edu Rank</h3>
                 <p class="texto-justificado">Sistema de gamificação estruturado com a lógica de retenção utilizada em jogos. Aplica loops de recompensa e ranqueamento para incentivar o engajamento de jovens na educação.</p>
@@ -273,19 +410,16 @@
 
     <section id="contato">
         <h2 class="section-title center">Conecte-se</h2>
-        <p class="center-text">Aberto a serviços, reparos e frente de trabalho sob demanda.</p>
+        <p class="center-text">Aberto a serviços, reparos e frentes de trabalho sob demanda.</p>
         <div class="contact-links">
             <a href="https://wa.me/5538998560760" target="_blank" class="btn-outline">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                WhatsApp
+                <svg><use href="#icon-whatsapp"></use></svg> WhatsApp
             </a>
             <a href="https://www.instagram.com/Adison_juneo" target="_blank" class="btn-outline">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                Instagram
+                <svg><use href="#icon-instagram"></use></svg> Instagram
             </a>
             <a href="mailto:adisonjuneo@gmail.com" class="btn-outline">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                E-mail
+                <svg><use href="#icon-email"></use></svg> E-mail
             </a>
         </div>
     </section>
@@ -298,16 +432,27 @@
         const mobileMenu = document.getElementById('mobile-menu');
         const navList = document.getElementById('nav-list');
         const navLinks = document.querySelectorAll('.nav-links a');
+        const menuIcon = document.getElementById('menu-icon');
 
-        mobileMenu.addEventListener('click', () => {
-            navList.classList.toggle('active');
-            mobileMenu.innerHTML = navList.classList.contains('active') ? '✕' : '☰';
-        });
+        function toggleMenu() {
+            const isActive = navList.classList.toggle('active');
+            mobileMenu.setAttribute('aria-expanded', isActive);
+            
+            // Troca o ícone de hambúrguer para X dinamicamente usando o Sprite SVG
+            if (isActive) {
+                menuIcon.innerHTML = '<use href="#icon-close"></use>';
+            } else {
+                menuIcon.innerHTML = '<use href="#icon-menu"></use>';
+            }
+        }
+
+        mobileMenu.addEventListener('click', toggleMenu);
 
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
-                navList.classList.remove('active');
-                mobileMenu.innerHTML = '☰';
+                if(navList.classList.contains('active')) {
+                    toggleMenu();
+                }
             });
         });
     </script>
