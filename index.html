@@ -189,6 +189,13 @@
                 color: var(--white); transform: translateY(-4px);
                 box-shadow: 0 8px 25px rgba(220, 39, 67, 0.35); 
             }
+            .btn-gmail:hover {
+                background: rgba(100, 255, 218, 0.1);
+                border-color: var(--cyan);
+                color: var(--cyan);
+                transform: translateY(-4px);
+                box-shadow: 0 8px 25px rgba(100, 255, 218, 0.2);
+            }
             
             .card:hover { transform: translateY(-8px); border-color: rgba(100, 255, 218, 0.4); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 0 0 25px rgba(100, 255, 218, 0.15); background: rgba(17, 34, 64, 0.65); z-index: 10; }
             .formacao-block:hover { border-color: rgba(100, 255, 218, 0.4); transform: translateY(-5px); box-shadow: 0 20px 40px -10px rgba(0,0,0, 0.6), 0 0 30px rgba(100, 255, 218, 0.1); }
@@ -369,7 +376,7 @@
             <a href="https://www.instagram.com/adison_juneo/" target="_blank" rel="noopener noreferrer" class="btn-outline btn-instagram" id="instagram-link">
                 <svg><use href="#icon-instagram"></use></svg> <span>Instagram</span>
             </a>
-            <a href="mailto:adisonjuneo@gmail.com" class="btn-outline" id="gmail-link">
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=adisonjuneo%40gmail.com" target="_blank" rel="noopener noreferrer" class="btn-outline btn-gmail" id="gmail-link">
                 <svg><use href="#icon-email"></use></svg> <span>E-mail</span>
             </a>
         </div>
@@ -448,12 +455,58 @@
             fallback: 'https://www.instagram.com/adison_juneo/'
         }));
 
-        gmailLink.addEventListener('click', event => openMobileApp(event, {
-            android: 'intent://#Intent;action=android.intent.action.SENDTO;data=mailto:adisonjuneo%40gmail.com;package=com.google.android.gm;S.browser_fallback_url=' +
-                encodeURIComponent('https://mail.google.com/mail/?view=cm&fs=1&to=adisonjuneo%40gmail.com') + ';end',
-            ios: 'googlegmail://co?to=adisonjuneo%40gmail.com',
-            fallback: 'https://mail.google.com/mail/?view=cm&fs=1&to=adisonjuneo%40gmail.com'
-        }));
+        // Gmail: abre o aplicativo diretamente no celular e o Gmail Web no computador.
+        gmailLink.addEventListener('click', event => {
+            if (!isAndroid && !isIOS) return;
+
+            event.preventDefault();
+
+            const gmailWebCompose = 'https://mail.google.com/mail/?view=cm&fs=1&to=adisonjuneo%40gmail.com';
+            let fallbackTimer;
+            let appWasOpened = false;
+
+            const clearFallback = () => {
+                if (document.visibilityState === 'hidden') {
+                    appWasOpened = true;
+                    window.clearTimeout(fallbackTimer);
+                    document.removeEventListener('visibilitychange', clearFallback);
+                }
+            };
+
+            document.addEventListener('visibilitychange', clearFallback);
+
+            if (isAndroid) {
+                const androidGmailIntent =
+                    'intent:adisonjuneo%40gmail.com#Intent;' +
+                    'scheme=mailto;' +
+                    'action=android.intent.action.SENDTO;' +
+                    'category=android.intent.category.BROWSABLE;' +
+                    'package=com.google.android.gm;' +
+                    'S.browser_fallback_url=' + encodeURIComponent(gmailWebCompose) +
+                    ';end';
+
+                fallbackTimer = window.setTimeout(() => {
+                    document.removeEventListener('visibilitychange', clearFallback);
+                    if (!appWasOpened && document.visibilityState === 'visible') {
+                        window.location.href = gmailWebCompose;
+                    }
+                }, 1600);
+
+                window.location.href = androidGmailIntent;
+                return;
+            }
+
+            // O esquema do Gmail para iOS usa três barras antes de "co".
+            const iosGmailUrl = 'googlegmail:///co?to=adisonjuneo%40gmail.com';
+            fallbackTimer = window.setTimeout(() => {
+                document.removeEventListener('visibilitychange', clearFallback);
+                if (!appWasOpened && document.visibilityState === 'visible') {
+                    window.location.href = gmailWebCompose;
+                }
+            }, 1600);
+
+            window.location.href = iosGmailUrl;
+        });
     </script>
 </body>
 </html>
